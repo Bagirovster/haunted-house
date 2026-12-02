@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests when src/ file is saved",
+      "trigger": "PostFileSave",
+      "description": "Runs npm test after any .js file under src/ is saved.",
+      "matcher": "(^|/)src/.*\\.js$",
+      "action": {
+        "type": "command",
+        "command": "if [ -f package.json ] && [ -d node_modules ]; then npm test --silent 2>&1 | tail -40; else echo \"Tests skipped: run 'npm install' first (package.json is created in task 1).\"; fi",
+        "timeout": 120
+      }
+    }
+  ]
+}

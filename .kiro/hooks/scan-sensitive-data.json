@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Scan changed files for IPs, tokens and personal data",
+      "trigger": "PostFileSave",
+      "description": "Agent scans saved files in src/, .kiro/ and repo-root text files for real IPs, tokens and personal data.",
+      "matcher": "^(?:.*/haunted-house/)?(?:(?:src|\\.kiro)/.+|[^/]+\\.(?:md|txt|json|html|css|js|mjs|yml|yaml))$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file was just saved. Scan it, and any other changed files according to `git status --porcelain` that are inside src/, .kiro/ or are text files in the repository root, for sensitive data. Look for: (1) IPv4 or IPv6 addresses that are not in reserved documentation ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 2001:db8::/32; 127.0.0.1 and 0.0.0.0 are fine in code or docs when clearly local); (2) tokens, API keys, passwords, private keys or long high-entropy strings, including prefixes like ghp_, github_pat_, AKIA, sk-, xox, and 'BEGIN PRIVATE KEY'; (3) real-looking domains (allowed: example.com, example.org, example.net, *.example, *.invalid, localhost, and the project's GitHub Pages and GitHub repo URLs); (4) personal data such as real person names, email addresses, phone numbers or home paths like /home/<name>. Do not print any secret in full; show file, line and a masked excerpt. If you find nothing, reply with one short line saying the scan is clean. If you find something, list each finding with a suggested replacement from the reserved or invented values, and do not commit anything."
+      }
+    }
+  ]
+}
