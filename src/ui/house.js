@@ -73,7 +73,7 @@ export function createHouse({ mount, titleEl, summaryEl, onOpen }) {
     const plain = document.createElement('span');
     plain.className = 'summary-counts';
     if (counts.mood === 'peace') {
-      lead.textContent = 'All residents are at peace.';
+      lead.textContent = 'All residents are at peace. Every candle burns steadily.';
     } else if (counts.mood === 'uneasy') {
       lead.textContent = 'The house is restless.';
     } else {
@@ -82,6 +82,7 @@ export function createHouse({ mount, titleEl, summaryEl, onOpen }) {
     plain.textContent = `${counts.up} up, ${counts.degraded} degraded, ${counts.down} down`
       + ` (${counts.total} total)`;
     summaryEl.replaceChildren(lead, ' ', plain);
+    summaryEl.className = `summary is-${counts.mood}`;
     mount.dataset.mood = counts.mood;
   }
 

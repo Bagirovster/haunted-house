@@ -137,6 +137,45 @@ export function step(house, rng, now) {
   };
 }
 
+const STORM_NOTES = {
+  degraded: ['Lightning rattles the shutters', 'A storm hit the house. The service is struggling.'],
+  down: ['Lightning struck the roof', 'A storm hit the house. The service went dark.'],
+};
+
+/**
+ * Demo only: a storm breaks several services at once (R12.2).
+ * Picks 3 or 4 services that are not already down and makes each one worse.
+ * @param {House} house
+ * @param {() => number} rng
+ * @param {string} now
+ * @returns {House}
+ */
+export function storm(house, rng, now) {
+  const candidates = house.services.filter((s) => s.status !== 'down').map((s) => s.id);
+  // Partial Fisher-Yates shuffle so the chosen rooms depend only on the rng.
+  const count = Math.min(candidates.length, 3 + Math.floor(rng() * 2));
+  for (let i = 0; i < count; i += 1) {
+    const j = i + Math.floor(rng() * (candidates.length - i));
+    [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+  }
+  const struck = new Set(candidates.slice(0, count));
+  if (struck.size === 0) {
+    return house;
+  }
+  return {
+    ...house,
+    services: house.services.map((s) => {
+      if (!struck.has(s.id)) {
+        return s;
+      }
+      /** @type {Status} */
+      const status = s.status === 'degraded' || rng() < 0.6 ? 'down' : 'degraded';
+      const [title, detail] = STORM_NOTES[status];
+      return applyEvent(s, { status, at: now, title, detail });
+    }),
+  };
+}
+
 /**
  * @param {() => number} rng
  * @returns {boolean}

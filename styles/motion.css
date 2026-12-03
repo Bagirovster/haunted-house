@@ -91,11 +91,11 @@
 
   .house.is-storm::after {
     content: '';
-    position: absolute;
-    inset: -30px -16px;
+    position: fixed;
+    inset: 0;
     z-index: 5;
     pointer-events: none;
-    background: radial-gradient(ellipse at 50% 20%, rgba(214, 232, 255, 0.5), rgba(180, 200, 255, 0.12) 60%, transparent 80%);
+    background: radial-gradient(ellipse 90% 70% at 50% 25%, rgba(214, 232, 255, 0.45), rgba(180, 200, 255, 0.1) 60%, transparent 90%);
     animation: lightning 1.4s ease-out forwards;
   }
 

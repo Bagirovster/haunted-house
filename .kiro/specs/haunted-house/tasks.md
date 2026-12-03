@@ -41,9 +41,10 @@ Each task is small and ends with something that can be checked. Order matters.
   - `src/ui/diary.js` with native `<dialog>`, newest first, "all quiet" state, ritual button wired to `ritual`, focus return.
   - _Requirements: R2, R4_
 
-- [ ] 8. Demo mode wiring
+- [x] 8. Demo mode wiring
   - `src/main.js`: start with `demoHouse`, timer with pause and resume, re-render on step.
-  - _Requirements: R5.1, R5.3, R5.4_
+  - Intro line, Storm button (`storm` in `src/core/simulator.js`, with a property test) and the "all residents are at peace" state.
+  - _Requirements: R5.1, R5.3, R5.4, R12_
 
 - [ ] 9. Loading your own data
   - [ ] 9.1 `src/io/load.js`: file and URL loaders with size limit and `https:` only.
