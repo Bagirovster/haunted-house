@@ -34,6 +34,31 @@
         <p id="announcer" class="visually-hidden" role="status"></p>
         <div id="house" class="house"></div>
       </section>
+
+      <section class="loader" aria-labelledby="loader-title">
+        <h2 id="loader-title" class="loader-title">Bring your own residents</h2>
+        <p class="loader-intro">
+          Load a <a href="docs/status-json.md">status.json</a> file to see your own services.
+          It is checked in your browser and never uploaded or stored.
+          Try the <a href="examples/status.example.json">example file</a>.
+        </p>
+        <div class="loader-grid">
+          <div class="loader-file">
+            <input type="file" id="file" class="visually-hidden file-input" accept=".json,application/json">
+            <label for="file" class="control control--file">Choose a status.json file</label>
+          </div>
+          <form id="url-form" class="loader-url" novalidate>
+            <label for="url" class="url-label">Or load from an https:// address</label>
+            <div class="url-row">
+              <input type="url" id="url" class="url-input" inputmode="url" autocomplete="off"
+                spellcheck="false" placeholder="https://status.example.invalid/status.json">
+              <button type="submit" class="control" id="url-load">Load</button>
+            </div>
+          </form>
+        </div>
+        <div id="load-feedback" class="load-feedback" role="status" aria-live="polite"></div>
+        <button type="button" class="control" id="back-to-demo" hidden>Back to the demo house</button>
+      </section>
     </main>
     <noscript><p class="noscript">The house needs JavaScript to light its candles.</p></noscript>
     <script type="module" src="src/main.js"></script>

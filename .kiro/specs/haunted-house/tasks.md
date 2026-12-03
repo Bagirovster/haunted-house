@@ -46,10 +46,10 @@ Each task is small and ends with something that can be checked. Order matters.
   - Intro line, Storm button (`storm` in `src/core/simulator.js`, with a property test) and the "all residents are at peace" state.
   - _Requirements: R5.1, R5.3, R5.4, R12_
 
-- [ ] 9. Loading your own data
-  - [ ] 9.1 `src/io/load.js`: file and URL loaders with size limit and `https:` only.
+- [x] 9. Loading your own data
+  - [x] 9.1 `src/io/load.js`: file and URL loaders with size limit and `https:` only.
     - _Requirements: R6.1 to R6.3, R6.6_
-  - [ ] 9.2 UI: file input, URL field, error list in a polite live region, "back to demo" button, switch to own mode.
+  - [x] 9.2 UI: file input, URL field, error list in a polite live region, "back to demo" button, switch to own mode.
     - _Requirements: R6.5, R6.7, R6.8, R6.9, R8.1_
 
 - [ ] 10. Sound
