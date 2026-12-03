@@ -733,6 +733,27 @@ body {
   background: #3a2c4c;
 }
 
+.sound-state {
+  display: inline-block;
+  min-width: 2.2em;
+  margin-left: 2px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--night);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.control--sound[aria-pressed='true'] .sound-state {
+  background: var(--candle);
+  color: var(--night);
+}
+
+.control--sound[aria-pressed='true'] {
+  border-color: var(--candle);
+  color: var(--candle-glow);
+}
+
 .control[data-paused='true'] {
   background: var(--ink);
   color: var(--night);

@@ -52,7 +52,7 @@ Each task is small and ends with something that can be checked. Order matters.
   - [x] 9.2 UI: file input, URL field, error list in a polite live region, "back to demo" button, switch to own mode.
     - _Requirements: R6.5, R6.7, R6.8, R6.9, R8.1_
 
-- [ ] 10. Sound
+- [x] 10. Sound
   - `src/ui/sound.js` with off-by-default toggle, down tone, ritual chime.
   - _Requirements: R10_
 

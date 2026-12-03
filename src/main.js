@@ -3,6 +3,7 @@ import { ritual } from './core/status.js';
 import { createHouse } from './ui/house.js';
 import { createDiary } from './ui/diary.js';
 import { loadFile, loadUrl } from './io/load.js';
+import { createSound } from './ui/sound.js';
 
 const DEMO_SEED = 16;
 const STEP_MS = 4000;
@@ -46,7 +47,12 @@ function setHouse(next) {
   if (next === state.house) {
     return;
   }
+  const wasDown = new Set(state.house.services.filter((s) => s.status === 'down').map((s) => s.id));
+  const sameHouse = next.mode === state.house.mode;
   state.house = next;
+  if (sameHouse && next.services.some((s) => s.status === 'down' && !wasDown.has(s.id))) {
+    sound.playDown();
+  }
   view.render(next);
   const openId = diary.openId;
   const open = openId ? findService(openId) : null;
@@ -88,6 +94,7 @@ function summonStorm() {
     return;
   }
   const before = state.house.services;
+  sound.playStorm();
   setHouse(storm(state.house, state.rng, now()));
   const struck = state.house.services.filter((s, i) => s !== before[i]).map((s) => s.name);
   announce(struck.length
@@ -105,6 +112,7 @@ function performRitual(id) {
     return;
   }
   if (state.house.mode === 'own') {
+    sound.playRitual();
     diary.say('The candles bow. Your real service is untouched.');
     return;
   }
@@ -113,6 +121,9 @@ function performRitual(id) {
     return;
   }
   const success = ritualSuccess(state.rng);
+  if (success) {
+    sound.playRitual();
+  }
   diary.say(success
     ? 'The ritual worked. The resident takes one step toward peace.'
     : 'The spirits ignored you this time. Try again.');
@@ -191,6 +202,7 @@ async function handleLoad(promise, source, busy) {
   }
 }
 
+const sound = createSound($('sound'));
 const view = createHouse({
   mount: els.house,
   titleEl: els.title,
