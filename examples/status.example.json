@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "title": "The Lantern Lane house",
+  "updatedAt": "2026-10-31T23:00:00Z",
+  "services": [
+    {
+      "id": "cobweb-cache",
+      "name": "Cobweb Cache",
+      "status": "degraded",
+      "description": "Keeps the attic fast. Wheezes when it is cold.",
+      "incidents": [
+        {
+          "at": "2026-10-31T21:15:00Z",
+          "status": "degraded",
+          "title": "Something is rattling in the pantry",
+          "detail": "Hit rate dropped while the cache warmed up."
+        }
+      ]
+    },
+    {
+      "id": "candle-queue",
+      "name": "Candle Queue",
+      "status": "up",
+      "incidents": [
+        {
+          "at": "2026-10-30T02:40:00Z",
+          "status": "down",
+          "title": "The wick went out"
+        },
+        {
+          "at": "2026-10-30T02:55:00Z",
+          "status": "up",
+          "title": "Relit by the night shift"
+        }
+      ]
+    },
+    {
+      "id": "crypt-gateway",
+      "name": "Crypt Gateway",
+      "status": "down",
+      "description": "Reachable at crypt.example.invalid when it feels like it.",
+      "incidents": [
+        {
+          "at": "2026-10-31T22:30:00.250Z",
+          "status": "down",
+          "title": "The door will not open",
+          "detail": "Health checks from 198.51.100.7 time out."
+        }
+      ]
+    },
+    {
+      "id": "moth-mailer",
+      "name": "Moth Mailer",
+      "status": "up"
+    }
+  ]
+}
