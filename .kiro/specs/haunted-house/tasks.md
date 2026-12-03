@@ -56,7 +56,7 @@ Each task is small and ends with something that can be checked. Order matters.
   - `src/ui/sound.js` with off-by-default toggle, down tone, ritual chime.
   - _Requirements: R10_
 
-- [ ] 11. Accessibility and polish pass
+- [x] 11. Accessibility and polish pass
   - Manual checks: keyboard-only run through, focus visibility, 412px and desktop, reduced motion on and off, contrast.
   - _Requirements: R9_
 

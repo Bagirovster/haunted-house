@@ -73,6 +73,12 @@
     animation: flap 0.5s ease-in-out infinite alternate;
   }
 
+  .art-puff,
+  .art-bubble {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+
   .art-puff {
     animation: smoke 6s ease-out infinite;
   }

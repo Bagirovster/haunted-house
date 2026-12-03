@@ -147,6 +147,18 @@ body {
   isolation: isolate;
 }
 
+/* Art never widens the page, whatever an animation does. */
+.roof-art,
+.yard-art,
+.room-art {
+  overflow: hidden;
+}
+
+.house-title,
+.diary-name {
+  overflow-wrap: anywhere;
+}
+
 .roof-art {
   display: block;
   width: 104%;
@@ -816,6 +828,19 @@ a {
 
 a:hover {
   color: var(--ink);
+}
+
+.loader-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: -6px 0 12px;
+}
+
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .loader-grid {
