@@ -37,7 +37,7 @@ Each task is small and ends with something that can be checked. Order matters.
   - [x] 6.3 `styles/motion.css`: flicker and drift inside `prefers-reduced-motion: no-preference`.
     - _Requirements: R9.3_
 
-- [ ] 7. Diary dialog and ritual
+- [x] 7. Diary dialog and ritual
   - `src/ui/diary.js` with native `<dialog>`, newest first, "all quiet" state, ritual button wired to `ritual`, focus return.
   - _Requirements: R2, R4_
 

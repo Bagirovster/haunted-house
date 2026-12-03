@@ -469,3 +469,218 @@ body {
 .art-pumpkin { fill: #d9772b; }
 .art-stem { fill: #3d5a30; }
 .art-pumpkin-face { fill: var(--candle-glow); stroke: var(--candle-glow); stroke-width: 1.4; }
+
+/* ---- Death diary dialog ---- */
+.diary {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 2px solid var(--frame);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #19132a, var(--night));
+  color: var(--ink);
+  box-shadow: 0 0 0 1px #0a0710, 0 24px 70px rgba(0, 0, 0, 0.75), 0 0 60px rgba(255, 179, 71, 0.12);
+}
+
+.diary[data-status='down'] {
+  box-shadow: 0 0 0 1px #0a0710, 0 24px 70px rgba(0, 0, 0, 0.75), 0 0 60px rgba(185, 242, 255, 0.16);
+}
+
+.diary::backdrop {
+  background: rgba(6, 4, 12, 0.78);
+  backdrop-filter: blur(2px);
+}
+
+.diary-body {
+  padding: 16px 16px 20px;
+}
+
+.diary-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diary-name {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.diary-status {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+.diary[data-status='up'] .diary-status { color: var(--candle-glow); }
+.diary[data-status='degraded'] .diary-status { color: var(--candle); }
+.diary[data-status='down'] .diary-status { color: var(--ghost); }
+
+.diary-close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--frame);
+  border-radius: 6px;
+  background: var(--wood);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.diary-close:hover {
+  background: #3a2c4c;
+}
+
+.diary-art {
+  position: relative;
+  margin: 12px 0;
+  border: 2px solid #0a0710;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.diary-art .room-art {
+  aspect-ratio: 12 / 7;
+}
+
+.ritual-glow {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 217, 138, 0.9), rgba(255, 179, 71, 0.35) 40%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.diary-description {
+  margin: 0 0 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.ritual-box {
+  padding: 12px;
+  border: 1px dashed var(--frame);
+  border-radius: 8px;
+  background: rgba(42, 32, 54, 0.55);
+}
+
+.ritual {
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #7a5418;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffd98a, #ffb347);
+  color: #1a1020;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(255, 179, 71, 0.35);
+}
+
+.ritual:hover {
+  filter: brightness(1.06);
+}
+
+.ritual:active {
+  transform: translateY(1px);
+}
+
+.ritual-note,
+.ritual-result {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.ritual-result:empty {
+  display: none;
+}
+
+.ritual-result {
+  color: var(--ink);
+  font-style: italic;
+}
+
+.diary-heading {
+  margin: 18px 0 8px;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  font-size: 1.2rem;
+}
+
+.diary-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.entry {
+  padding: 10px 12px;
+  border-left: 3px solid var(--muted);
+  border-radius: 0 6px 6px 0;
+  background: rgba(27, 22, 48, 0.85);
+}
+
+.entry--up { border-left-color: var(--candle-glow); }
+.entry--degraded { border-left-color: var(--candle); }
+.entry--down { border-left-color: var(--ghost); }
+
+.entry p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.entry-time {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-title {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.entry-status {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.entry-detail {
+  margin-top: 4px !important;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.diary-quiet {
+  margin: 0;
+  padding: 12px;
+  border-radius: 6px;
+  background: rgba(27, 22, 48, 0.85);
+  color: var(--muted);
+  font-style: italic;
+}
+
+[hidden] {
+  display: none !important;
+}

@@ -49,6 +49,7 @@ export function createHouse({ mount, titleEl, summaryEl, onOpen }) {
     button.type = 'button';
     button.className = 'room';
     button.dataset.id = service.id;
+    button.dataset.variant = String(index);
     button.style.setProperty('--delay', `${-jitter(service.id) * 0.37}s`);
     const caption = document.createElement('span');
     caption.className = 'room-caption';
