@@ -27,7 +27,7 @@ Each task is small and ends with something that can be checked. Order matters.
   - [x] 4.2 Tests P15 and P16 in `tests/simulator.test.js`, plus a demo data check.
     - _Requirements: R5.2, R5.5_
 
-- [ ] 5. Checkpoint: run `npm test`, all green. Ask the user to review before UI work.
+- [x] 5. Checkpoint: run `npm test`, all green. Ask the user to review before UI work.
 
 - [ ] 6. Art and house rendering
   - [ ] 6.1 `src/ui/art.js`: SVG for candle (steady and flicker classes), ghost, room.
