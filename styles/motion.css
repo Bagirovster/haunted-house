@@ -1,0 +1,220 @@
+/* Everything that moves lives here, and only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  .flame {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  .flame--steady {
+    animation: sway 6s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .flame--flicker {
+    animation: flicker 1.2s linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .glow--steady {
+    animation: breathe 7s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .glow--flicker {
+    animation: glow-flicker 1.2s linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .ghost {
+    animation: drift 7s ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .ghost-glow {
+    animation: haunt 3.5s ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .art-smoke {
+    stroke-dasharray: 3 3;
+    animation: wisp 4s linear infinite;
+  }
+
+  .art-bubble {
+    animation: bubble 3s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .room.just-changed {
+    animation: arrive 1.4s ease-out;
+  }
+
+  /* Roof scene */
+  .star--a {
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  .star--b {
+    animation: twinkle 5.5s ease-in-out -2s infinite;
+  }
+
+  .bat {
+    animation: bat-flight 18s linear infinite;
+  }
+
+  .bat--2 {
+    animation-duration: 24s;
+    animation-delay: -9s;
+  }
+
+  .art-bat {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: flap 0.5s ease-in-out infinite alternate;
+  }
+
+  .art-puff,
+  .art-bubble {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+
+  .art-puff {
+    animation: smoke 6s ease-out infinite;
+  }
+
+  .puff--2 {
+    animation-delay: -2s;
+  }
+
+  .puff--3 {
+    animation-delay: -4s;
+  }
+
+  .house[data-mood='haunted'] .attic-glow {
+    animation: attic-flicker 2.4s steps(1) infinite;
+  }
+
+  .house.is-storm::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: radial-gradient(ellipse 90% 70% at 50% 25%, rgba(214, 232, 255, 0.45), rgba(180, 200, 255, 0.1) 60%, transparent 90%);
+    animation: lightning 1.4s ease-out forwards;
+  }
+
+  .house.is-storm .house-body {
+    animation: rumble 0.9s linear;
+  }
+
+  .ritual-glow.is-lit {
+    animation: ritual-burst 1.2s ease-out forwards;
+  }
+}
+
+@keyframes sway {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  50% { transform: scale(0.98, 1.04) rotate(1deg); }
+}
+
+@keyframes flicker {
+  0%, 100% { transform: rotate(-3deg) scale(0.92, 1.05); }
+  15% { transform: rotate(3deg) scale(1.04, 0.88); }
+  30% { transform: rotate(-2deg) scale(0.88, 1.1); }
+  50% { transform: rotate(4deg) scale(1.02, 0.92); }
+  70% { transform: rotate(-4deg) scale(0.9, 1.08); }
+  85% { transform: rotate(1deg) scale(1, 0.95); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+@keyframes glow-flicker {
+  0%, 100% { opacity: 0.8; }
+  15% { opacity: 0.55; }
+  30% { opacity: 0.85; }
+  50% { opacity: 0.5; }
+  70% { opacity: 0.78; }
+  85% { opacity: 0.6; }
+}
+
+@keyframes drift {
+  0% { transform: translate(-9px, 3px) rotate(-3deg); }
+  50% { transform: translate(3px, -5px) rotate(2deg); }
+  100% { transform: translate(10px, 2px) rotate(-1deg); }
+}
+
+@keyframes haunt {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes wisp {
+  to { stroke-dashoffset: -12; }
+}
+
+@keyframes bubble {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(-3px); opacity: 0.45; }
+}
+
+@keyframes arrive {
+  0% { box-shadow: 0 0 0 3px var(--candle-glow), 0 0 28px rgba(255, 217, 138, 0.8); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes bat-flight {
+  0% { transform: translate(-160px, 10px); }
+  50% { transform: translate(40px, -12px); }
+  100% { transform: translate(260px, 14px); }
+}
+
+@keyframes flap {
+  from { transform: scale(1, 1); }
+  to { transform: scale(1, 0.45); }
+}
+
+@keyframes smoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  20% { opacity: 0.45; }
+  100% { opacity: 0; transform: translate(26px, -52px) scale(2.2); }
+}
+
+@keyframes attic-flicker {
+  0% { opacity: 0.15; }
+  8% { opacity: 0.5; }
+  12% { opacity: 0.1; }
+  60% { opacity: 0.25; }
+  64% { opacity: 0.05; }
+}
+
+@keyframes lightning {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  16% { opacity: 0.1; }
+  26% { opacity: 0.85; }
+  60% { opacity: 0.15; }
+  100% { opacity: 0; }
+}
+
+@keyframes rumble {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, 2px); }
+  80% { transform: translate(1px, -1px); }
+}
+
+@keyframes ritual-burst {
+  0% { opacity: 0.9; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(2.2); }
+}

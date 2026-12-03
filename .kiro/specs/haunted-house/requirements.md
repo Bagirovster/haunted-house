@@ -81,3 +81,9 @@ Format: EARS. "The system" is the Haunted House web app.
 ## R11. Hosting
 1. The system shall run as static files with no build step and with relative URLs, on GitHub Pages.
 2. The repository shall contain a README with a live link placeholder, screenshots, the schema link and an explanation of how Kiro was used.
+
+## R12. Demo extras
+1. The system shall show a short intro line that explains the candle, flicker and ghost metaphor in plain words.
+2. While in demo mode, when the user presses the Storm button, the system shall make 3 or 4 services that are not already `down` worse by one or two steps at once, with one diary entry each.
+3. When every service is `up`, the system shall show an "all residents are at peace" state in the summary and the house art.
+4. The Storm button shall not exist in own-data mode.

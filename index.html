@@ -3,15 +3,68 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0d0b14">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https:; base-uri 'none'; form-action 'none'">
     <title>Haunted House</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0b14'/%3E%3Crect x='13' y='15' width='6' height='12' rx='1' fill='%23efe6d2'/%3E%3Cpath d='M16 5c4 5 4 9 0 11-4-2-4-6 0-11z' fill='%23ffb347'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/motion.css">
   </head>
   <body>
-    <main id="app">
-      <h1>Haunted House</h1>
+    <a class="skip-link" href="#house-title">Skip to the house</a>
+    <header class="masthead">
+      <h1 class="title">Haunted House</h1>
+      <p class="intro">
+        Every service is a resident of this house at night.
+        Steady candle: up. Flicker: degraded. Ghost: down.
+      </p>
+    </header>
+    <main id="app" class="page">
+      <section class="stage" aria-labelledby="house-title">
+        <h2 id="house-title" class="house-title" tabindex="-1"></h2>
+        <p id="summary" class="summary"></p>
+        <div class="controls" id="demo-controls">
+          <p class="mode-note" id="mode-note">Demo mode: invented residents, a seeded story.</p>
+          <div class="control-row">
+            <button type="button" class="control" id="pause">Pause the night</button>
+            <button type="button" class="control control--storm" id="storm">Summon a storm</button>
+            <button type="button" class="control control--sound" id="sound" aria-pressed="false">Sound</button>
+          </div>
+        </div>
+        <p id="announcer" class="visually-hidden" role="status"></p>
+        <div id="house" class="house"></div>
+      </section>
+
+      <section class="loader" aria-labelledby="loader-title">
+        <h2 id="loader-title" class="loader-title">Bring your own residents</h2>
+        <p class="loader-intro">
+          Load a status.json file to see your own services.
+          It is checked in your browser and never uploaded or stored.
+        </p>
+        <p class="loader-links">
+          <a class="link-pill" href="docs/status-json.md">Read the status.json format</a>
+          <a class="link-pill" href="examples/status.example.json" download>Download the example file</a>
+        </p>
+        <div class="loader-grid">
+          <div class="loader-file">
+            <input type="file" id="file" class="visually-hidden file-input" accept=".json,application/json">
+            <label for="file" class="control control--file">Choose a status.json file</label>
+          </div>
+          <form id="url-form" class="loader-url" novalidate>
+            <label for="url" class="url-label">Or load from an https:// address</label>
+            <div class="url-row">
+              <input type="url" id="url" class="url-input" inputmode="url" autocomplete="off"
+                spellcheck="false" placeholder="https://status.example.invalid/status.json">
+              <button type="submit" class="control" id="url-load">Load</button>
+            </div>
+          </form>
+        </div>
+        <div id="load-feedback" class="load-feedback" role="status" aria-live="polite"></div>
+        <button type="button" class="control" id="back-to-demo" hidden>Back to the demo house</button>
+      </section>
     </main>
+    <noscript><p class="noscript">The house needs JavaScript to light its candles.</p></noscript>
     <script type="module" src="src/main.js"></script>
   </body>
 </html>

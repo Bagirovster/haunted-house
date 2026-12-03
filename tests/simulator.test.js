@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fc from 'fast-check';
-import { makePrng, demoHouse, nextEvent, step, ritualSuccess } from '../src/core/simulator.js';
+import { makePrng, demoHouse, nextEvent, step, storm, ritualSuccess } from '../src/core/simulator.js';
 import { isStatus } from '../src/core/status.js';
 import { validate } from '../src/core/validate.js';
 
@@ -116,4 +116,35 @@ test('demo data: six invented services, valid schema, no addresses', () => {
     Array.from({ length: 40 }, (_, seed) => demoHouse(seed).services.map((s) => s.status).join()),
   );
   assert.ok(statusSets.size > 1, 'seeds should change the starting story');
+});
+
+test('storm makes 3 or 4 services worse, never better, and is deterministic', () => {
+  const rank = { up: 0, degraded: 1, down: 2 };
+  fc.assert(
+    fc.property(arbSeed, fc.integer({ min: 0, max: 60 }), (seed, steps) => {
+      const before = run(seed, steps).at(-1);
+      const copy = structuredClone(before);
+      const after = storm(before, makePrng(seed), tick(steps));
+      assert.deepEqual(before, copy);
+      assert.deepEqual(after, storm(copy, makePrng(seed), tick(steps)));
+      const notDown = before.services.filter((s) => s.status !== 'down').length;
+      let worse = 0;
+      after.services.forEach((s, i) => {
+        const old = before.services[i];
+        assert.ok(rank[s.status] >= rank[old.status]);
+        if (s.status !== old.status) {
+          worse += 1;
+          assert.equal(s.incidents.length, old.incidents.length + 1);
+        } else {
+          assert.equal(s, old);
+        }
+      });
+      if (notDown >= 3) {
+        assert.ok(worse === 3 || worse === 4, `worse: ${worse}`);
+      } else {
+        assert.equal(worse, notDown);
+      }
+    }),
+    RUNS,
+  );
 });

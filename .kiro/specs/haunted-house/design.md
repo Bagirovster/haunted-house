@@ -43,6 +43,7 @@ All six distinct status pairs are allowed, so the machine is a complete graph on
 - `nextEvent(house, rng, now): {serviceId, event} | null`. Weighted: `up` mostly stays, sometimes degrades; `degraded` recovers or fails; `down` recovers slowly.
 - `step(house, rng, now): House`. Applies `nextEvent` with `applyEvent`.
 - `ritualSuccess(rng): boolean`, probability 0.6.
+- `storm(house, rng, now): House`. Demo only. Makes 3 or 4 services that are not `down` worse, one incident each (R12.2).
 
 ### `io/load.js`
 - `loadFile(file): Promise<Result>`, `loadUrl(url): Promise<Result>`. Both check size (256 KiB), parse JSON in try/catch, then call `validate`. `loadUrl` accepts `https:` only, uses `fetch(url, {method:'GET', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store'})`.
