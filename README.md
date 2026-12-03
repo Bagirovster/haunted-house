@@ -158,10 +158,14 @@ Kiro built this project from a spec. Only the steps below happened.
   the core logic (task 5) for review before UI work. When the build differed from the spec,
   Kiro updated the spec: the test command became `node --test`, the validator output gained
   `schemaVersion`, and R12 (intro line, storm, peace state) was added.
-- **Hooks.** Two agent hooks are committed in [`.kiro/hooks/`](.kiro/hooks). Both run when a
-  file is saved:
-  - One runs `npm test` when a `.js` file under `src/` is saved.
-  - One asks the agent to scan changed files for real IP addresses, tokens and personal data.
+- **Hooks.** Two agent hooks are committed and configured in [`.kiro/hooks/`](.kiro/hooks),
+  both triggered on file save:
+  - One is set to run `npm test` when a `.js` file under `src/` is saved.
+  - One is set to ask the agent to scan changed files for real IP addresses, tokens and
+    personal data.
+
+  Neither hook was observed running while this project was built. Tests were run by hand
+  after each task, and the final sensitive-data scan was done by hand before release.
 - **Property tests.** The design's properties P1 to P16 are `fast-check` tests in
   [`tests/`](tests). They cover the state machine, the validator (including prototype
   pollution and a mutation table) and the simulator's determinism. One more property covers
