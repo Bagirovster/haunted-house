@@ -2,29 +2,29 @@
 
 Each task is small and ends with something that can be checked. Order matters.
 
-- [ ] 1. Project skeleton
+- [x] 1. Project skeleton
   - Create `package.json` (`"type":"module"`, `fast-check` dev dependency, `"test":"node --test"`), `index.html` shell with CSP meta tag, empty `src/` and `styles/` files per `structure.md`, and keep the existing `.gitignore` (only `node_modules/`).
   - Check: `npm test` runs (zero tests is fine). `.kiro` is not ignored.
   - _Requirements: R11.1, R8.2_
 
-- [ ] 2. Status state machine
-  - [ ] 2.1 Implement `src/core/status.js` (`STATUSES`, `isStatus`, `applyEvent`, `improve`, `ritual`).
+- [x] 2. Status state machine
+  - [x] 2.1 Implement `src/core/status.js` (`STATUSES`, `isStatus`, `applyEvent`, `improve`, `ritual`).
     - _Requirements: R3, R4.1, R4.2_
-  - [ ] 2.2 Property tests P1 to P8 in `tests/status.test.js`.
+  - [x] 2.2 Property tests P1 to P8 in `tests/status.test.js`.
     - _Requirements: R3, R4_
 
-- [ ] 3. Schema and validator
-  - [ ] 3.1 Write `docs/status-json.md`, `docs/status.schema.json` and `examples/status.example.json` (invented services only).
+- [x] 3. Schema and validator
+  - [x] 3.1 Write `docs/status-json.md`, `docs/status.schema.json` and `examples/status.example.json` (invented services only).
     - _Requirements: R7_
-  - [ ] 3.2 Implement `src/core/validate.js`.
+  - [x] 3.2 Implement `src/core/validate.js`.
     - _Requirements: R6.4, R6.5, R7, R8_
-  - [ ] 3.3 Property tests P9 to P14 in `tests/validate.test.js`, including a schema-following arbitrary and a mutation table.
+  - [x] 3.3 Property tests P9 to P14 in `tests/validate.test.js`, including a schema-following arbitrary and a mutation table.
     - _Requirements: R7, R8_
 
-- [ ] 4. Simulator
-  - [ ] 4.1 Implement `src/core/simulator.js` (PRNG, `demoHouse`, `nextEvent`, `step`, `ritualSuccess`).
+- [x] 4. Simulator
+  - [x] 4.1 Implement `src/core/simulator.js` (PRNG, `demoHouse`, `nextEvent`, `step`, `ritualSuccess`).
     - _Requirements: R5_
-  - [ ] 4.2 Tests P15 and P16 in `tests/simulator.test.js`, plus a demo data check.
+  - [x] 4.2 Tests P15 and P16 in `tests/simulator.test.js`, plus a demo data check.
     - _Requirements: R5.2, R5.5_
 
 - [ ] 5. Checkpoint: run `npm test`, all green. Ask the user to review before UI work.
