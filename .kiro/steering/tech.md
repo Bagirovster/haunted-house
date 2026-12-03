@@ -12,7 +12,7 @@ inclusion: always
 ## Dev tooling (never shipped to users)
 - Node.js 20+ with the built-in `node:test` runner.
 - `fast-check` as the only dev dependency, for property-based tests.
-- `npm test` runs `node --test tests/`. There is no other build or lint step.
+- `npm test` runs `node --test`. There is no other build or lint step.
 
 ## Architecture rules
 - Logic modules in `src/core/` are **pure and DOM-free** (no `document`, `window`, `fetch`, `Date.now`, `Math.random`). They import and test under Node.

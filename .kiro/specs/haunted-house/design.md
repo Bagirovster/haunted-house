@@ -16,7 +16,7 @@ Application state is one immutable object:
 /** @typedef {'up'|'degraded'|'down'} Status */
 /** @typedef {{at:string,status:Status,title:string,detail?:string}} Incident */
 /** @typedef {{id:string,name:string,status:Status,description?:string,incidents:Incident[]}} Service */
-/** @typedef {{mode:'demo'|'own', title:string, services:Service[]}} House */
+/** @typedef {{schemaVersion?:1, mode:'demo'|'own', title:string, updatedAt?:string, services:Service[]}} House */
 ```
 
 ## Modules and interfaces
@@ -34,7 +34,7 @@ All six distinct status pairs are allowed, so the machine is a complete graph on
 `validate(input: unknown): {ok:true, data:House} | {ok:false, errors:{path:string, message:string}[]}`
 - Never throws, for any input including `null`, primitives and arbitrary JSON values.
 - Collects all errors, up to 20, then stops.
-- On success, returns a normalized copy: unknown keys dropped, `incidents` defaulted to `[]`. Sorting is left to the UI.
+- On success, returns a normalized copy (with `schemaVersion: 1` and `mode: 'own'`, so the output validates again): unknown keys dropped, `incidents` defaulted to `[]`. Sorting is left to the UI.
 - Timestamp check: regex `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$` plus `Date.parse` is finite and round-trips the calendar date.
 
 ### `core/simulator.js`
