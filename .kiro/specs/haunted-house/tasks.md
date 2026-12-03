@@ -3,7 +3,7 @@
 Each task is small and ends with something that can be checked. Order matters.
 
 - [ ] 1. Project skeleton
-  - Create `package.json` (`"type":"module"`, `fast-check` dev dependency, `"test":"node --test tests/"`), `index.html` shell with CSP meta tag, empty `src/` and `styles/` files per `structure.md`, and keep the existing `.gitignore` (only `node_modules/`).
+  - Create `package.json` (`"type":"module"`, `fast-check` dev dependency, `"test":"node --test"`), `index.html` shell with CSP meta tag, empty `src/` and `styles/` files per `structure.md`, and keep the existing `.gitignore` (only `node_modules/`).
   - Check: `npm test` runs (zero tests is fine). `.kiro` is not ignored.
   - _Requirements: R11.1, R8.2_
 
