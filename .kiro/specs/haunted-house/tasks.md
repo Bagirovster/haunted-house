@@ -29,12 +29,12 @@ Each task is small and ends with something that can be checked. Order matters.
 
 - [x] 5. Checkpoint: run `npm test`, all green. Ask the user to review before UI work.
 
-- [ ] 6. Art and house rendering
-  - [ ] 6.1 `src/ui/art.js`: SVG for candle (steady and flicker classes), ghost, room.
+- [x] 6. Art and house rendering
+  - [x] 6.1 `src/ui/art.js`: SVG for candle (steady and flicker classes), ghost, room.
     - _Requirements: R1.2 to R1.4_
-  - [ ] 6.2 `src/ui/house.js` and `styles/main.css`: room grid, text labels, summary line, 412px and desktop layout.
+  - [x] 6.2 `src/ui/house.js` and `styles/main.css`: room grid, text labels, summary line, 412px and desktop layout.
     - _Requirements: R1.1, R1.5, R1.6, R9.2, R9.4, R9.5_
-  - [ ] 6.3 `styles/motion.css`: flicker and drift inside `prefers-reduced-motion: no-preference`.
+  - [x] 6.3 `styles/motion.css`: flicker and drift inside `prefers-reduced-motion: no-preference`.
     - _Requirements: R9.3_
 
 - [ ] 7. Diary dialog and ritual
